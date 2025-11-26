@@ -4,7 +4,7 @@ A Python scraper that extracts petition details and comments from Change.org pet
 
 ## Demo
 
-[![Watch the demo](https://img.youtube.com/vi/0lwM64d2d94/maxresdefault.jpg)](https://youtu.be/0lwM64d2d94)
+[![Watch the demo](https://img.youtube.com/vi/0lwM64d2d94/hqdefault.jpg)](https://youtu.be/0lwM64d2d94)
 
 *Click the image to watch the full tutorial*
 
