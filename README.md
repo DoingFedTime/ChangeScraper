@@ -2,6 +2,12 @@
 
 A Python scraper that extracts petition details and comments from Change.org petitions, using infinite scroll to load the comments.
 
+## Demo
+
+[![Watch the demo](https://img.youtube.com/vi/0lwM64d2d94/maxresdefault.jpg)](https://youtu.be/0lwM64d2d94)
+
+*Click the image to watch the full tutorial*
+
 ## Features
 
 - **Petition Details**: URL, title, author, target, signature count, description, date created
