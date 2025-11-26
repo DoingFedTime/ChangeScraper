@@ -14,7 +14,7 @@ A Python scraper that extracts petition details and comments from Change.org pet
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/change-scraper.git
+git clone https://github.com/DoingFedTime/ChangeScraper.git
 cd change-scraper
 
 # Check dependencies and browser
