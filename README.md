@@ -1,2 +1,166 @@
-# ChangeScraper
-A repo that has a scraper specifically for change.org
+# Change.org Petition Scraper
+
+A Python scraper that extracts petition details and comments from Change.org petitions, using infinite scroll to load the comments.
+
+## Features
+
+- **Petition Details**: URL, title, author, target, signature count, description, date created
+- **Comments**: Uses Selenium to scroll through the whole comment list; comments are parsed on a best-effort basis
+- **Auto Browser Detection**: Automatically uses Edge (Windows), Chrome, or Chromium
+- **Cross-Platform**: Works on Windows, macOS, and Linux
+- **Clean Output**: Formatted console display + structured JSON file
+
+## Quick Start
+
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/change-scraper.git
+cd change-scraper
+
+# Check dependencies and browser
+python check_env.py
+
+# Scrape a petition
+python change_scraper.py "https://www.change.org/p/petition-name"
+```
+
+## Manual Installation
+
+If you prefer to install manually:
+
+```bash
+pip install -r requirements.txt
+```
+
+Or install packages directly:
+```bash
+pip install requests beautifulsoup4 selenium webdriver-manager
+```
+
+## Usage
+
+```bash
+python change_scraper.py "https://www.change.org/p/petition-name"
+```
+
+That's it. The scraper will:
+1. Fetch petition details
+2. Open a headless browser
+3. Scroll through all comments (infinite scroll)
+4. Save everything to `petition_data.json`
+
+## Example
+
+```bash
+python change_scraper.py "https://www.change.org/p/example-petition"
+```
+
+Output:
+```
+============================================================
+Change.org Petition Scraper
+============================================================
+[*] Petition: example-petition
+[*] Fetching petition page...
+[*] Title: Example Petition
+[*] Signatures: 1234
+[*] Fetching ALL comments (infinite scroll)...
+    Using Edge browser
+    Scrolling to load all comments... 1 2 3 4 5 done (8 scrolls)
+[*] Total comments extracted: 120
+
+======================================================================
+PETITION DETAILS
+======================================================================
+
+URL:        https://www.change.org/p/example-petition
+Title:      Example Petition
+Author:     Jane Doe
+Target:     Decision Maker: City Council
+Signatures: 1234
+Created:    2025-01-01T00:00:00Z
+...
+```
+
+## Output Format
+
+### Console
+Formatted, readable output with word-wrapped text.
+
+### JSON File (`petition_data.json`)
+```json
+{
+  "url": "https://www.change.org/p/petition-name",
+  "title": "Petition Title",
+  "signatures": 1234,
+  "description": "Full petition description...",
+  "author": "Author Name",
+  "author_url": "https://www.change.org/u/123456",
+  "target": "Decision Maker Name",
+  "date_created": "2025-01-01T00:00:00Z",
+  "comments": [
+    {
+      "name": "Commenter Name",
+      "comment": "Their comment text...",
+      "date": "3 days ago"
+    }
+  ],
+  "total_comments": 56,
+  "scraped_at": "2025-11-25T19:00:00.000000"
+}
+```
+
+## How It Works
+
+### Petition Details
+- Fetches the petition page via HTTP request
+- Parses HTML using BeautifulSoup
+- Extracts structured data from `data-testid` attributes and LD+JSON schema
+
+### Comments (Infinite Scroll)
+1. Opens headless Edge/Chrome browser via Selenium
+2. Navigates to the petition's comments page (`/p/slug/c`)
+3. Scrolls to bottom, waits for content to load
+4. Repeats until no new content appears (3 consecutive unchanged scrolls)
+5. Parses all loaded comments from the final HTML
+
+## Requirements
+
+- Python 3.7+
+- Microsoft Edge or Google Chrome browser
+- Dependencies:
+  - `requests`
+  - `beautifulsoup4`
+  - `selenium`
+  - `webdriver-manager`
+
+## Troubleshooting
+
+Run `python check_env.py` to check your dependencies and browser.
+
+### "No browser available"
+Install Microsoft Edge (built into Windows 10/11) or Google Chrome.
+
+### "Selenium not installed"
+```bash
+pip install selenium webdriver-manager
+```
+
+### Comments not loading
+- Check your internet connection
+- The petition may not have any comments yet
+- Try running again (sometimes the page needs more time to load)
+
+## Limitations
+
+- Requires a browser (Edge or Chrome) for comment extraction
+- Comment parsing may have minor issues with unusual name formats
+- Rate limiting: Be respectful, don't scrape thousands of petitions rapidly
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE). Use responsibly and respect Change.org's terms of service.
+
+## Disclaimer
+
+This tool is for educational and research purposes. Always respect website terms of service and use responsibly. The authors are not responsible for misuse of this tool. The JSON output contains the names and comments of other people: keep it private and do not republish it.
