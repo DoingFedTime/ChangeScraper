@@ -10,32 +10,48 @@ A Python scraper that extracts petition details and comments from Change.org pet
 - **Cross-Platform**: Works on Windows, macOS, and Linux
 - **Clean Output**: Formatted console display + structured JSON file
 
-## Quick Start
+---
+
+## Installation
+
+### Windows
 
 ```bash
-# Clone the repository
 git clone https://github.com/DoingFedTime/ChangeScraper.git
-cd change-scraper
-
-# Check dependencies and browser
-python check_env.py
-
-# Scrape a petition
-python change_scraper.py "https://www.change.org/p/petition-name"
-```
-
-## Manual Installation
-
-If you prefer to install manually:
-
-```bash
+cd ChangeScraper
 pip install -r requirements.txt
 ```
+Edge is built-in. You're ready to go.
 
-Or install packages directly:
+### Linux (Ubuntu/Debian)
+
 ```bash
-pip install requests beautifulsoup4 selenium webdriver-manager
+git clone https://github.com/DoingFedTime/ChangeScraper.git
+cd ChangeScraper
+
+# Create virtual environment (required on modern Linux)
+python3 -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install Chrome
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo dpkg -i google-chrome-stable_current_amd64.deb
+sudo apt -f install
 ```
+
+### macOS
+
+```bash
+git clone https://github.com/DoingFedTime/ChangeScraper.git
+cd ChangeScraper
+pip3 install -r requirements.txt
+```
+Install Chrome from https://google.com/chrome if not already installed.
+
+---
 
 ## Usage
 
@@ -43,11 +59,19 @@ pip install requests beautifulsoup4 selenium webdriver-manager
 python change_scraper.py "https://www.change.org/p/petition-name"
 ```
 
+**Linux users**: Remember to activate your venv first:
+```bash
+source venv/bin/activate
+python3 change_scraper.py "https://www.change.org/p/petition-name"
+```
+
 That's it. The scraper will:
 1. Fetch petition details
 2. Open a headless browser
 3. Scroll through all comments (infinite scroll)
 4. Save everything to `petition_data.json`
+
+---
 
 ## Example
 
@@ -65,7 +89,7 @@ Change.org Petition Scraper
 [*] Title: Example Petition
 [*] Signatures: 1234
 [*] Fetching ALL comments (infinite scroll)...
-    Using Edge browser
+    Using Chrome browser
     Scrolling to load all comments... 1 2 3 4 5 done (8 scrolls)
 [*] Total comments extracted: 120
 
@@ -81,6 +105,8 @@ Signatures: 1234
 Created:    2025-01-01T00:00:00Z
 ...
 ```
+
+---
 
 ## Output Format
 
@@ -110,6 +136,8 @@ Formatted, readable output with word-wrapped text.
 }
 ```
 
+---
+
 ## How It Works
 
 ### Petition Details
@@ -118,28 +146,50 @@ Formatted, readable output with word-wrapped text.
 - Extracts structured data from `data-testid` attributes and LD+JSON schema
 
 ### Comments (Infinite Scroll)
-1. Opens headless Edge/Chrome browser via Selenium
+1. Opens headless Chrome/Edge browser via Selenium
 2. Navigates to the petition's comments page (`/p/slug/c`)
 3. Scrolls to bottom, waits for content to load
 4. Repeats until no new content appears (3 consecutive unchanged scrolls)
 5. Parses all loaded comments from the final HTML
 
+---
+
 ## Requirements
 
 - Python 3.7+
-- Microsoft Edge or Google Chrome browser
-- Dependencies:
+- Google Chrome, Microsoft Edge, or Chromium browser
+- Python packages (installed via requirements.txt):
   - `requests`
   - `beautifulsoup4`
   - `selenium`
   - `webdriver-manager`
 
+---
+
 ## Troubleshooting
+
+### Linux: "externally-managed-environment" error
+Use a virtual environment:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+### Linux: "chromium-browser has no installation candidate"
+Install Chrome directly:
+```bash
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo dpkg -i google-chrome-stable_current_amd64.deb
+sudo apt -f install
+```
 
 Run `python check_env.py` to check your dependencies and browser.
 
 ### "No browser available"
-Install Microsoft Edge (built into Windows 10/11) or Google Chrome.
+- **Windows**: Edge is built-in, should work automatically
+- **Linux**: Install Chrome using the command above
+- **macOS**: Install Chrome from https://google.com/chrome
 
 ### "Selenium not installed"
 ```bash
@@ -151,11 +201,7 @@ pip install selenium webdriver-manager
 - The petition may not have any comments yet
 - Try running again (sometimes the page needs more time to load)
 
-## Limitations
-
-- Requires a browser (Edge or Chrome) for comment extraction
-- Comment parsing may have minor issues with unusual name formats
-- Rate limiting: Be respectful, don't scrape thousands of petitions rapidly
+---
 
 ## License
 
