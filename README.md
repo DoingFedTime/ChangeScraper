@@ -207,6 +207,9 @@ Run `python check_env.py` from the ChangeScraper folder. It installs the package
 pip install selenium webdriver-manager
 ```
 
+### "invalid literal for int()" while reading signatures
+The signature count is read from the page text. If the page contains a comma directly before the word "supporters" (for example "Join, supporters"), the pattern matches the comma alone and the scraper stops with this `ValueError`. This is a known bug and is not fixed yet.
+
 ### Comments not loading
 - Check your internet connection
 - The petition may not have any comments yet
