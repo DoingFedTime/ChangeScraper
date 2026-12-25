@@ -12,7 +12,7 @@ A Python scraper that extracts petition details and comments from Change.org pet
 
 - **Petition Details**: URL, title, author, target, signature count, description, date created
 - **Comments**: Uses Selenium to scroll through the whole comment list; comments are parsed on a best-effort basis
-- **Auto Browser Detection**: Automatically uses Edge (Windows), Chrome, or Chromium
+- **Auto Browser Detection**: Tries Edge first, then Chrome or Chromium, on any system
 - **Cross-Platform**: Works on Windows, macOS, and Linux
 - **Clean Output**: Formatted console display + structured JSON file
 
@@ -43,6 +43,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Install Chrome
+# 64-bit x86 only; on other CPUs install Chromium from your distribution
 wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 sudo dpkg -i google-chrome-stable_current_amd64.deb
 sudo apt -f install
@@ -75,7 +76,7 @@ That's it. The scraper will:
 1. Fetch petition details
 2. Open a headless browser
 3. Scroll through all comments (infinite scroll)
-4. Save everything to `petition_data.json`
+4. Save everything to `petition_data.json` in the current folder (each run overwrites it)
 
 ---
 
@@ -93,7 +94,7 @@ Change.org Petition Scraper
 [*] Petition: example-petition
 [*] Fetching petition page...
 [*] Title: Example Petition
-[*] Signatures: 1234
+[*] Signatures: 1,234
 [*] Fetching ALL comments (infinite scroll)...
     Using Chrome browser
     Scrolling to load all comments... 1 2 3 4 5 done (8 scrolls)
@@ -107,7 +108,7 @@ URL:        https://www.change.org/p/example-petition
 Title:      Example Petition
 Author:     Jane Doe
 Target:     Decision Maker: City Council
-Signatures: 1234
+Signatures: 1,234
 Created:    2025-01-01T00:00:00Z
 ...
 ```
@@ -169,6 +170,7 @@ Formatted, readable output with word-wrapped text.
   - `beautifulsoup4`
   - `selenium`
   - `webdriver-manager`
+- The first run downloads a matching browser driver through `webdriver-manager`, so it needs internet access to the browser vendors' download servers.
 
 ---
 
@@ -182,18 +184,21 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### Linux: "chromium-browser has no installation candidate"
+### Linux: no Chromium or Chrome package from apt
 Install Chrome directly:
 ```bash
+# 64-bit x86 only; on other CPUs install Chromium from your distribution
 wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 sudo dpkg -i google-chrome-stable_current_amd64.deb
 sudo apt -f install
 ```
 
-Run `python check_env.py` to check your dependencies and browser.
+### Check the setup
+
+Run `python check_env.py` from the ChangeScraper folder. It installs the packages from `requirements.txt` with pip into the active environment (activate your venv first on Linux) and then reports which browser it found.
 
 ### "No browser available"
-- **Windows**: Edge is built-in, should work automatically
+- **Windows**: Edge is built in and is tried first
 - **Linux**: Install Chrome using the command above
 - **macOS**: Install Chrome from https://google.com/chrome
 

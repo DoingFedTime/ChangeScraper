@@ -206,7 +206,7 @@ def main():
         if system == "Linux":
             print("\n  Linux install commands:")
             print("    Edge:   https://www.microsoft.com/edge")
-            print("    Chrome: sudo apt install google-chrome-stable")
+            print("    Chrome: https://google.com/chrome")
 
     # Final status
     print_header("Check Complete")
